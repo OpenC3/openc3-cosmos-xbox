@@ -1,0 +1,21 @@
+VARIABLE_BRIDGE
+VARIABLE xbox_target_name XBOX
+VARIABLE xbox_serial_num None
+  VARIABLE_DISCOVERY openc3.discovery.hid_discovery 0x045E 0x0B13
+
+TARGET XBOX <%= xbox_target_name %>
+  # Lets dashboards show the sticks moving at up to 50 times a second, together with
+  # the interface's UPDATE_INTERVAL. Both are 0.1 seconds by default.
+  DECOM_UPDATE_INTERVAL 0.02
+
+INTERFACE XBOX_INT openc3/interfaces/hid_interface.py 0x045E 0x0B13 <%= xbox_serial_num %>
+  # The BRIDGE_ lines apply on the bridge host, next to the controller.
+  # The controller only sends changes. This shows its state from the start, and keeps it from getting stale.
+  BRIDGE_OPTION REPEAT_REPORT 0x01 1.0
+  # Input report 0x01 is the STATE packet, and output report 0x03 is the SET_RUMBLE command
+  BRIDGE_PROTOCOL READ_WRITE openc3/interfaces/protocols/hid_protocol.py 0x01:17 0x03:9
+  # Reframes the byte stream from the bridge. All packets are identified by the first byte
+  PROTOCOL READ_WRITE openc3/interfaces/protocols/fixed_protocol.py 1
+  MAP_TARGET <%= xbox_target_name %>
+  BRIDGE <%= bridge_name %>
+  OPTION UPDATE_INTERVAL 0.02

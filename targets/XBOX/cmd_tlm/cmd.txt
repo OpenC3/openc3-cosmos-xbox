@@ -1,0 +1,18 @@
+# Output report 0x03. It must be exactly 9 bytes, the size which plugin.txt gives to the BRIDGE_PROTOCOL.
+COMMAND XBOX SET_RUMBLE BIG_ENDIAN "Sets all four rumble motors. Send 0 for all of them to stop"
+  APPEND_ID_PARAMETER REPORT_ID 8 UINT 0x03 0x03 0x03 "Output report"
+    HIDDEN
+  APPEND_PARAMETER MOTORS 8 UINT 0x0F 0x0F 0x0F "Which motors to set, one bit each"
+    HIDDEN
+  APPEND_PARAMETER LEFT_TRIGGER 8 UINT 0 100 0 "Motor in the left trigger"
+    UNITS Percent %
+  APPEND_PARAMETER RIGHT_TRIGGER 8 UINT 0 100 0 "Motor in the right trigger"
+    UNITS Percent %
+  APPEND_PARAMETER LEFT 8 UINT 0 100 0 "Left (strong / low frequency) motor"
+    UNITS Percent %
+  APPEND_PARAMETER RIGHT 8 UINT 0 100 0 "Right (weak / high frequency) motor"
+    UNITS Percent %
+  # The defaults are the longest rumble there is
+  APPEND_PARAMETER ON_TIME 8 UINT 0 255 255 "Time on in 10 ms units (255 = 2.55 s)"
+  APPEND_PARAMETER OFF_TIME 8 UINT 0 255 0 "Time off before each repeat in 10 ms units (255 = 2.55 s)"
+  APPEND_PARAMETER REPEAT 8 UINT 0 255 235 "How many times to repeat"

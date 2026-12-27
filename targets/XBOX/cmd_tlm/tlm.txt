@@ -1,0 +1,62 @@
+# The layout was checked against a recording of an Xbox Series X|S controller with firmware
+# 5.9.2709.0 over Bluetooth.
+TELEMETRY XBOX STATE LITTLE_ENDIAN "State of all controls (input report 0x01). Sent on every change, and once a second otherwise."
+  APPEND_ID_ITEM REPORT_ID 8 UINT 0x01
+  APPEND_ITEM LEFT_X 16 UINT "Left stick X (0 = left, 65535 = right)"
+  APPEND_ITEM LEFT_Y 16 UINT "Left stick Y (0 = up, 65535 = down)"
+  APPEND_ITEM RIGHT_X 16 UINT "Right stick X (0 = left, 65535 = right)"
+  APPEND_ITEM RIGHT_Y 16 UINT "Right stick Y (0 = up, 65535 = down)"
+  APPEND_ITEM TRIGGER_LEFT 16 UINT "LT position (0 = released, 1023 = fully pressed)"
+  APPEND_ITEM TRIGGER_RIGHT 16 UINT "RT position (0 = released, 1023 = fully pressed)"
+  APPEND_ITEM RESERVED1 4 UINT
+  APPEND_ITEM DIRECTION 4 UINT "Directional pad"
+    STATE NONE 0
+    STATE UP 1
+    STATE UP_RIGHT 2
+    STATE RIGHT 3
+    STATE DOWN_RIGHT 4
+    STATE DOWN 5
+    STATE DOWN_LEFT 6
+    STATE LEFT 7
+    STATE UP_LEFT 8
+  APPEND_ITEM BUTTON_RB 1 UINT "Right shoulder button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM BUTTON_LB 1 UINT "Left shoulder button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM RESERVED2 1 UINT
+  APPEND_ITEM BUTTON_Y 1 UINT "Top face button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM BUTTON_X 1 UINT "Left face button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM RESERVED3 1 UINT
+  APPEND_ITEM BUTTON_B 1 UINT "Right face button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM BUTTON_A 1 UINT "Bottom face button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM RESERVED4 1 UINT
+  APPEND_ITEM BUTTON_RS 1 UINT "Right stick pressed in"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM BUTTON_LS 1 UINT "Left stick pressed in"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM BUTTON_XBOX 1 UINT "Xbox button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM BUTTON_MENU 1 UINT "Right center button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM BUTTON_VIEW 1 UINT "Left center button"
+    STATE RELEASED 0
+    STATE PRESSED 1
+  APPEND_ITEM RESERVED5 2 UINT
+  APPEND_ITEM RESERVED6 7 UINT
+  APPEND_ITEM BUTTON_SHARE 1 UINT "Share button"
+    STATE RELEASED 0
+    STATE PRESSED 1
